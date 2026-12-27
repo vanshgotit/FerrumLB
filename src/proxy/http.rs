@@ -136,13 +136,14 @@ async fn forward_request(
 
     backend.inc_connections();
     let start = Instant::now();
-    let res = client.request(req).await;
+    let res = tokio::time::timeout(std::time::Duration::from_secs(10), client.request(req)).await;
     let elapsed_us = start.elapsed().as_micros() as u64;
     backend.dec_connections();
     backend.record_response_time_us(elapsed_us);
 
     match res {
-        Ok(upstream_resp) => {
+        Ok(Ok(upstream_resp)) => {
+            backend.record_success();
             debug!(
                 client = %client_addr,
                 backend_id = %backend.id,
@@ -152,7 +153,8 @@ async fn forward_request(
             );
             Ok(upstream_resp.map(|b| b.boxed()))
         }
-        Err(err) => {
+        Ok(Err(err)) => {
+            backend.record_failure();
             warn!(
                 client = %client_addr,
                 backend_id = %backend.id,
@@ -162,6 +164,18 @@ async fn forward_request(
             Ok(error_response(
                 StatusCode::BAD_GATEWAY,
                 "502 Bad Gateway: upstream error",
+            ))
+        }
+        Err(_) => {
+            backend.record_failure();
+            warn!(
+                client = %client_addr,
+                backend_id = %backend.id,
+                "upstream HTTP request timed out"
+            );
+            Ok(error_response(
+                StatusCode::GATEWAY_TIMEOUT,
+                "504 Gateway Timeout",
             ))
         }
     }

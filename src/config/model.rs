@@ -8,6 +8,8 @@ pub struct Config {
     #[serde(default)]
     pub logging: LoggingConfig,
     #[serde(default)]
+    pub reliability: ReliabilityConfig,
+    #[serde(default)]
     pub backends: Vec<BackendConfig>,
 }
 
@@ -65,4 +67,59 @@ pub struct BackendConfig {
 
 fn default_weight() -> u32 {
     1
+}
+
+/// Reliability, timeout, health check, and draining settings.
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+pub struct ReliabilityConfig {
+    #[serde(default = "default_connect_timeout_ms")]
+    pub connect_timeout_ms: u64,
+    #[serde(default = "default_request_timeout_ms")]
+    pub request_timeout_ms: u64,
+    #[serde(default = "default_health_check_interval_ms")]
+    pub health_check_interval_ms: u64,
+    #[serde(default = "default_health_check_timeout_ms")]
+    pub health_check_timeout_ms: u64,
+    #[serde(default = "default_failure_threshold")]
+    pub failure_threshold: u32,
+    #[serde(default = "default_recovery_timeout_ms")]
+    pub recovery_timeout_ms: u64,
+    #[serde(default = "default_drain_timeout_ms")]
+    pub drain_timeout_ms: u64,
+}
+
+impl Default for ReliabilityConfig {
+    fn default() -> Self {
+        Self {
+            connect_timeout_ms: default_connect_timeout_ms(),
+            request_timeout_ms: default_request_timeout_ms(),
+            health_check_interval_ms: default_health_check_interval_ms(),
+            health_check_timeout_ms: default_health_check_timeout_ms(),
+            failure_threshold: default_failure_threshold(),
+            recovery_timeout_ms: default_recovery_timeout_ms(),
+            drain_timeout_ms: default_drain_timeout_ms(),
+        }
+    }
+}
+
+fn default_connect_timeout_ms() -> u64 {
+    2_000
+}
+fn default_request_timeout_ms() -> u64 {
+    10_000
+}
+fn default_health_check_interval_ms() -> u64 {
+    5_000
+}
+fn default_health_check_timeout_ms() -> u64 {
+    1_000
+}
+fn default_failure_threshold() -> u32 {
+    3
+}
+fn default_recovery_timeout_ms() -> u64 {
+    15_000
+}
+fn default_drain_timeout_ms() -> u64 {
+    5_000
 }

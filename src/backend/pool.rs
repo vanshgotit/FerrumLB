@@ -26,13 +26,18 @@ impl BackendPool {
         &self.backends
     }
 
-    /// Returns only currently healthy backends.
+    /// Returns only currently available (healthy + circuit-breaker closed/half-open) backends.
     pub fn healthy(&self) -> Vec<Arc<BackendServer>> {
         self.backends
             .iter()
-            .filter(|b| b.is_healthy())
+            .filter(|b| b.is_available())
             .cloned()
             .collect()
+    }
+
+    /// Returns the total active connections across all backends.
+    pub fn total_active_connections(&self) -> usize {
+        self.backends.iter().map(|b| b.active_connections()).sum()
     }
 
     /// Returns the total number of backends in the pool.

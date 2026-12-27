@@ -1,6 +1,8 @@
 use std::net::SocketAddr;
 use std::sync::atomic::{AtomicBool, AtomicU64, AtomicUsize, Ordering};
+use std::time::Duration;
 
+use crate::backend::circuit_breaker::CircuitBreaker;
 use crate::config::BackendConfig;
 
 /// Runtime representation of an upstream backend server.
@@ -12,11 +14,21 @@ pub struct BackendServer {
     healthy: AtomicBool,
     active_connections: AtomicUsize,
     response_time_us: AtomicU64,
+    circuit_breaker: CircuitBreaker,
 }
 
 impl BackendServer {
     /// Creates a new `BackendServer` from its configuration.
     pub fn from_config(cfg: &BackendConfig) -> Self {
+        Self::with_circuit_breaker(cfg, 3, Duration::from_secs(15))
+    }
+
+    /// Creates a new `BackendServer` with custom circuit breaker thresholds.
+    pub fn with_circuit_breaker(
+        cfg: &BackendConfig,
+        failure_threshold: u32,
+        recovery_timeout: Duration,
+    ) -> Self {
         Self {
             id: cfg.id.clone(),
             address: cfg.address,
@@ -24,11 +36,25 @@ impl BackendServer {
             healthy: AtomicBool::new(true),
             active_connections: AtomicUsize::new(0),
             response_time_us: AtomicU64::new(0),
+            circuit_breaker: CircuitBreaker::new(failure_threshold, recovery_timeout),
         }
     }
 
     pub fn is_healthy(&self) -> bool {
         self.healthy.load(Ordering::Relaxed)
+    }
+
+    /// Returns `true` if the backend is healthy and its circuit breaker allows traffic.
+    pub fn is_available(&self) -> bool {
+        self.is_healthy() && self.circuit_breaker.allow_request()
+    }
+
+    pub fn record_success(&self) {
+        self.circuit_breaker.record_success();
+    }
+
+    pub fn record_failure(&self) {
+        self.circuit_breaker.record_failure();
     }
 
     pub fn set_healthy(&self, healthy: bool) {
