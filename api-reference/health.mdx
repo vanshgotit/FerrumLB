@@ -1,6 +1,21 @@
 ---
 title: "GET /health"
-description: "Health check endpoint"
+description: "Admin API health check endpoint"
 ---
 
-Returns `200 OK` with `{"status":"ok"}` when the Admin API is healthy.
+## Request
+
+```http
+GET /health HTTP/1.1
+Host: 127.0.0.1:9090
+```
+
+## Response
+
+`200 OK`
+
+```json
+{
+  "status": "ok"
+}
+```

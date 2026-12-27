@@ -1,6 +1,21 @@
 ---
 title: "AI Agent Integration"
-description: "Automating FerrumLB via the Admin API"
+description: "Automating FerrumLB via the JSON Admin API"
 ---
 
-AI agents and automation scripts can inspect and manage FerrumLB backends dynamically using the JSON Admin API (`GET /backends`, `POST /backends`, `DELETE /backends/{id}`).
+AI agents and orchestration scripts can inspect and mutate the backend pool at runtime without restarting FerrumLB.
+
+## Example: Dynamic Scaling Workflow
+
+```bash
+# 1. Inspect current backends
+curl -s http://127.0.0.1:9090/backends | jq .
+
+# 2. Register a new backend
+curl -s -X POST http://127.0.0.1:9090/backends \
+  -H "Content-Type: application/json" \
+  -d '{"id":"api-3","address":"127.0.0.1:9003","weight":2}'
+
+# 3. Drain/remove an old backend
+curl -s -X DELETE http://127.0.0.1:9090/backends/api-1
+```

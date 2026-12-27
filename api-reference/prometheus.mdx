@@ -1,6 +1,10 @@
 ---
-title: "Prometheus Exposition"
-description: "Prometheus scrape target details"
+title: "GET /prometheus"
+description: "Prometheus scrape endpoint alias"
 ---
 
-Configure Prometheus to scrape `/metrics` on your `admin.listen` address. See `deploy/prometheus.yml` for a ready-to-use configuration.
+`GET /prometheus` is an alias for `GET /metrics`, returning the exact same `text/plain; version=0.0.4` Prometheus exposition payload.
+
+```bash
+curl -s http://127.0.0.1:9090/prometheus
+```

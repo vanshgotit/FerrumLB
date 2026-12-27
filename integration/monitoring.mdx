@@ -1,8 +1,34 @@
 ---
 title: "Monitoring"
-description: "Prometheus and Grafana integration"
+description: "Prometheus and Grafana integration for FerrumLB"
 ---
 
-1. Start FerrumLB with `[admin] listen = "127.0.0.1:9090"`.
-2. Point Prometheus to `deploy/prometheus.yml`.
-3. Import `deploy/grafana-dashboard.json` into Grafana.
+## 1. Enable the Admin API
+
+```toml
+[admin]
+listen = "127.0.0.1:9090"
+```
+
+## 2. Configure Prometheus
+
+Use `deploy/prometheus.yml`:
+
+```yaml
+global:
+  scrape_interval: 5s
+
+scrape_configs:
+  - job_name: "ferrumlb"
+    static_configs:
+      - targets: ["localhost:9090"]
+    metrics_path: /metrics
+```
+
+## 3. Import the Grafana Dashboard
+
+Import `deploy/grafana-dashboard.json` into Grafana to visualize:
+- Total requests (`ferrumlb_requests_total`)
+- Healthy backend count (`ferrumlb_backends_healthy`)
+- Active connections (`ferrumlb_active_connections`)
+- Per-backend response time (`ferrumlb_backend_response_time_us`)

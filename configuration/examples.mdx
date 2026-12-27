@@ -1,9 +1,9 @@
 ---
 title: "Configuration Examples"
-description: "Common ferrumlb.toml configurations"
+description: "Production-ready ferrumlb.toml configurations"
 ---
 
-## HTTP Reverse Proxy with Weighted Round Robin
+## HTTP Reverse Proxy with Weighted Round Robin & Admin API
 
 ```toml
 [server]
@@ -11,16 +11,55 @@ listen = "0.0.0.0:8080"
 mode = "http"
 strategy = "weighted_round_robin"
 
+[logging]
+level = "info"
+
 [admin]
 listen = "127.0.0.1:9090"
 
+[reliability]
+connect_timeout_ms = 2000
+request_timeout_ms = 10000
+health_check_interval_ms = 5000
+health_check_timeout_ms = 1000
+failure_threshold = 3
+recovery_timeout_ms = 15000
+drain_timeout_ms = 5000
+
 [[backends]]
-id = "api-1"
-address = "127.0.0.1:9001"
+id = "api-primary"
+address = "10.0.1.10:9001"
 weight = 3
 
 [[backends]]
-id = "api-2"
-address = "127.0.0.1:9002"
+id = "api-secondary"
+address = "10.0.1.11:9001"
 weight = 1
+```
+
+## Layer 4 TCP Load Balancer with IP Hash
+
+```toml
+[server]
+listen = "0.0.0.0:5432"
+mode = "tcp"
+strategy = "ip_hash"
+
+[[backends]]
+id = "db-read-1"
+address = "10.0.2.10:5432"
+
+[[backends]]
+id = "db-read-2"
+address = "10.0.2.11:5432"
+```
+
+## Security: IP Filtering & Rate Limiting
+
+```toml
+[security]
+allowlist = ["10.0.0.1", "10.0.0.2"]
+blocklist = ["203.0.113.50"]
+rate_limit_rps = 100.0
+rate_limit_burst = 200.0
 ```

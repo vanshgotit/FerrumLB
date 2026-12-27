@@ -3,4 +3,21 @@ title: "Metrics"
 description: "Lock-free atomic metrics collected by FerrumLB"
 ---
 
-FerrumLB tracks request counts, failures, bytes forwarded, active connections, and per-backend response times using lock-free atomics, exposed at `GET /metrics`.
+FerrumLB tracks request, connection, and latency metrics using lock-free `AtomicU64` and `AtomicUsize` counters with `Ordering::Relaxed`, ensuring zero lock contention on the hot path.
+
+## Exposed Metrics
+
+| Metric Name | Type | Description |
+| :--- | :--- | :--- |
+| `ferrumlb_requests_total` | `counter` | Total requests handled across all listeners. |
+| `ferrumlb_requests_failed_total` | `counter` | Total requests that failed upstream connection or timed out. |
+| `ferrumlb_bytes_forwarded_total` | `counter` | Total bytes forwarded bidirectionally. |
+| `ferrumlb_backends_total` | `gauge` | Total number of configured backends in the pool. |
+| `ferrumlb_backends_healthy` | `gauge` | Number of currently healthy backends. |
+| `ferrumlb_active_connections` | `gauge` | Sum of active connections across all backends. |
+| `ferrumlb_backend_active_connections{id="..."}` | `gauge` | Active connections for a specific backend. |
+| `ferrumlb_backend_response_time_us{id="..."}` | `gauge` | Most recent recorded response time in microseconds. |
+
+<Tip>
+  Metrics are available at both `GET /metrics` and `GET /prometheus` on the configured `admin.listen` address.
+</Tip>

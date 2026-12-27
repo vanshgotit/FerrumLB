@@ -3,8 +3,23 @@ title: "Benchmarks"
 description: "Throughput and latency benchmarks for FerrumLB"
 ---
 
-Run the built-in stress test suite to benchmark all load-balancing strategies:
+FerrumLB includes an automated throughput stress test in `tests/stress_test.rs` that exercises 50,000 backend selections per strategy across a 16-backend pool.
+
+## Running the Stress Test
 
 ```bash
 cargo test --test stress_test --release
 ```
+
+## Strategies Benchmarked
+
+- `round_robin`
+- `weighted_round_robin`
+- `least_connections`
+- `ip_hash`
+- `power_of_two`
+- `fastest_response`
+
+<Note>
+  Always run benchmarks with `--release` so `opt-level = 3` and `lto = "thin"` are enabled.
+</Note>

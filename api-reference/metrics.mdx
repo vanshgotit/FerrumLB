@@ -1,6 +1,27 @@
 ---
 title: "GET /metrics"
-description: "Prometheus metrics endpoint"
+description: "Prometheus text exposition endpoint"
 ---
 
-Returns `200 OK` with `Content-Type: text/plain; version=0.0.4` containing `ferrumlb_requests_total`, `ferrumlb_backends_healthy`, `ferrumlb_active_connections`, and per-backend gauges.
+## Request
+
+```http
+GET /metrics HTTP/1.1
+Host: 127.0.0.1:9090
+```
+
+## Response
+
+`200 OK` (`Content-Type: text/plain; version=0.0.4`)
+
+```text
+# HELP ferrumlb_requests_total Total requests handled.
+# TYPE ferrumlb_requests_total counter
+ferrumlb_requests_total 42
+# HELP ferrumlb_backends_total Configured backends.
+# TYPE ferrumlb_backends_total gauge
+ferrumlb_backends_total 2
+# HELP ferrumlb_backends_healthy Healthy backends.
+# TYPE ferrumlb_backends_healthy gauge
+ferrumlb_backends_healthy 2
+```

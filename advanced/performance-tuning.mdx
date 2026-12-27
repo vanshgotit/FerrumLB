@@ -1,8 +1,22 @@
 ---
 title: "Performance Tuning"
-description: "Optimizing FerrumLB for high throughput"
+description: "Optimizing FerrumLB for high throughput and low latency"
 ---
 
-- Build with `cargo build --release` (uses `lto = "thin"`, `codegen-units = 1`, `opt-level = 3`).
-- Use `power_of_two` or `round_robin` for minimal selection overhead.
-- Tune `reliability.connect_timeout_ms` and `reliability.request_timeout_ms` for your upstream SLAs.
+## Release Build Profile
+
+`Cargo.toml` configures aggressive release optimizations:
+
+```toml
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
+opt-level = 3
+```
+
+## Runtime Recommendations
+
+- **Strategy Selection**: Use `round_robin` or `power_of_two` for O(1) lock-free selection under high concurrency.
+- **Timeouts**: Keep `reliability.connect_timeout_ms` low (e.g. `1000`–`2000` ms) so failed upstreams fail over quickly.
+- **File Descriptors**: Increase `ulimit -n` (e.g. `65536`) on Linux/macOS for high connection counts.

@@ -3,4 +3,16 @@ title: "CI/CD Integration"
 description: "Automated testing and linting with GitHub Actions"
 ---
 
-FerrumLB includes `.github/workflows/ci.yml` which runs `cargo test --locked` and `cargo clippy` across Ubuntu and macOS on every push and pull request.
+FerrumLB ships with `.github/workflows/ci.yml` for continuous integration on `ubuntu-latest` and `macos-latest`.
+
+## Pipeline Steps
+
+1. **Checkout & Toolchain**: Installs stable Rust and caches Cargo dependencies.
+2. **Test Suite**: Runs `cargo test --locked` across all unit tests and integration tests (`admin_api`, `http_proxy`, `tcp_proxy`, `stress_test`).
+3. **Linting**: Runs `cargo clippy --all-targets -- -D warnings`.
+
+## Local Pre-Push Check
+
+```bash
+cargo test --locked && cargo clippy --all-targets
+```
