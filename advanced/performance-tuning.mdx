@@ -1,0 +1,8 @@
+---
+title: "Performance Tuning"
+description: "Optimizing FerrumLB for high throughput"
+---
+
+- Build with `cargo build --release` (uses `lto = "thin"`, `codegen-units = 1`, `opt-level = 3`).
+- Use `power_of_two` or `round_robin` for minimal selection overhead.
+- Tune `reliability.connect_timeout_ms` and `reliability.request_timeout_ms` for your upstream SLAs.

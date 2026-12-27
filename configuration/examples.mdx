@@ -1,0 +1,26 @@
+---
+title: "Configuration Examples"
+description: "Common ferrumlb.toml configurations"
+---
+
+## HTTP Reverse Proxy with Weighted Round Robin
+
+```toml
+[server]
+listen = "0.0.0.0:8080"
+mode = "http"
+strategy = "weighted_round_robin"
+
+[admin]
+listen = "127.0.0.1:9090"
+
+[[backends]]
+id = "api-1"
+address = "127.0.0.1:9001"
+weight = 3
+
+[[backends]]
+id = "api-2"
+address = "127.0.0.1:9002"
+weight = 1
+```

@@ -1,0 +1,8 @@
+---
+title: "Troubleshooting"
+description: "Diagnosing common FerrumLB issues"
+---
+
+- **503 Service Unavailable**: All backends are unhealthy or have open circuit breakers. Check `GET /backends`.
+- **502 Bad Gateway / 504 Gateway Timeout**: Upstream unreachable or exceeded `request_timeout_ms`.
+- **Verbose Logs**: Run with `RUST_LOG=debug ferrumlb start --config ferrumlb.toml`.
