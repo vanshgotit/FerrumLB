@@ -41,7 +41,6 @@
             {
                 "group": "Concepts",
                 "pages": [
-                    "ARCHITECTURE",
                     "docs/algorithms",
                     "concepts/health-checks",
                     "concepts/metrics"
@@ -64,8 +63,7 @@
             {
                 "group": "Testing",
                 "pages": [
-                    "testing/benchmarks",
-                    "TESTING"
+                    "testing/benchmarks"
                 ]
             },
             {
