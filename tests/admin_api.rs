@@ -30,6 +30,7 @@ async fn admin_api_manages_backends_and_reports_health() {
         admin: AdminConfig {
             listen: Some(admin_addr),
         },
+        security: Default::default(),
         backends: vec![BackendConfig {
             id: "b1".into(),
             address: "127.0.0.1:9001".parse().unwrap(),

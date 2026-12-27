@@ -2,7 +2,7 @@ use serde::{Deserialize, Serialize};
 use std::net::SocketAddr;
 
 /// Root configuration for FerrumLB.
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 pub struct Config {
     pub server: ServerConfig,
     #[serde(default)]
@@ -12,7 +12,22 @@ pub struct Config {
     #[serde(default)]
     pub admin: AdminConfig,
     #[serde(default)]
+    pub security: SecurityConfig,
+    #[serde(default)]
     pub backends: Vec<BackendConfig>,
+}
+
+/// Optional security configuration (IP filtering & rate limiting).
+#[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
+pub struct SecurityConfig {
+    #[serde(default)]
+    pub allowlist: Vec<std::net::IpAddr>,
+    #[serde(default)]
+    pub blocklist: Vec<std::net::IpAddr>,
+    #[serde(default)]
+    pub rate_limit_rps: f64,
+    #[serde(default)]
+    pub rate_limit_burst: f64,
 }
 
 /// Optional Admin API configuration.

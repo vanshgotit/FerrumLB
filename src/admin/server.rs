@@ -164,7 +164,7 @@ async fn handle_admin(
                 ))
             }
         }
-        (Method::GET, "/metrics") => {
+        (Method::GET, "/metrics") | (Method::GET, "/prometheus") => {
             let body = metrics.render(&pool);
             Ok(Response::builder()
                 .status(StatusCode::OK)
