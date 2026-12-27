@@ -4,9 +4,9 @@
     "description": "Documentation for FerrumLB, a high-performance standalone load balancer written in Rust.",
     "theme": "palm",
     "colors": {
-        "primary": "#2b992b",
-        "light": "#3cbd49",
-        "dark": "#2b992b"
+        "primary": "#b4541a",
+        "light": "#ac8c34",
+        "dark": "#93561b"
     },
     "appearance": {
         "default": "dark",
