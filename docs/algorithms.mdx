@@ -1,0 +1,16 @@
+---
+title: "Load Balancing Algorithms"
+description: "Supported traffic distribution strategies in FerrumLB"
+---
+
+Configure `server.strategy` in `ferrumlb.toml` to select any of the following algorithms:
+
+| Strategy | Config Value | Description |
+| :--- | :--- | :--- |
+| **Round Robin** | `round_robin` | Lock-free atomic cycling across healthy backends. |
+| **Weighted Round Robin** | `weighted_round_robin` | Distributes requests proportionally to each backend's `weight`. |
+| **Least Connections** | `least_connections` | Routes to the healthy backend with the fewest active connections. |
+| **Random** | `random` | Uniformly selects a healthy backend at random. |
+| **IP Hash** | `ip_hash` | Deterministically hashes the client IP for session affinity. |
+| **Power of Two Choices** | `power_of_two` | Samples two random backends and picks the one with fewer connections. |
+| **Fastest Response** | `fastest_response` | Selects the healthy backend with the lowest recorded latency. |

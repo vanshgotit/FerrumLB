@@ -1,0 +1,45 @@
+---
+title: "Configuration"
+description: "TOML configuration reference for FerrumLB"
+---
+
+FerrumLB is configured via a TOML file (default: `ferrumlb.toml`).
+
+## Example Configuration
+
+```toml
+[server]
+listen = "0.0.0.0:8080"
+mode = "http" # "tcp" or "http"
+strategy = "round_robin"
+
+[logging]
+level = "info"
+
+[admin]
+listen = "127.0.0.1:9090"
+
+[reliability]
+connect_timeout_ms = 2000
+request_timeout_ms = 10000
+health_check_interval_ms = 5000
+health_check_timeout_ms = 1000
+failure_threshold = 3
+recovery_timeout_ms = 15000
+drain_timeout_ms = 5000
+
+[[backends]]
+id = "api-1"
+address = "127.0.0.1:9001"
+weight = 2
+
+[[backends]]
+id = "api-2"
+address = "127.0.0.1:9002"
+weight = 1
+```
+
+## CLI Commands
+
+- `ferrumlb validate --config ferrumlb.toml` — Validate configuration and exit.
+- `ferrumlb start --config ferrumlb.toml` — Start the load balancer.

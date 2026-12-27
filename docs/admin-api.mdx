@@ -1,0 +1,18 @@
+---
+title: "Admin API & Metrics"
+description: "Control plane HTTP API and Prometheus metrics"
+---
+
+When `admin.listen` is configured, FerrumLB exposes an HTTP control plane for runtime inspection and dynamic backend management.
+
+## Endpoints
+
+- `GET /health` — Returns `{"status":"ok"}`.
+- `GET /backends` — Lists all configured backends with health, availability, active connections, and response time.
+- `POST /backends` — Dynamically adds a backend:
+  ```json
+  { "id": "api-3", "address": "127.0.0.1:9003", "weight": 1 }
+  ```
+- `DELETE /backends/{id}` — Dynamically removes a backend by ID.
+- `GET /config` — Returns the active configuration as JSON.
+- `GET /metrics` — Exposes Prometheus metrics in `text/plain; version=0.0.4` format.

@@ -1,0 +1,24 @@
+---
+title: "Deployment & Observability"
+description: "Running FerrumLB with Docker, Prometheus, and Grafana"
+---
+
+## Docker
+
+Build and run FerrumLB using the multi-stage `Dockerfile`:
+
+```bash
+docker build -t ferrumlb:latest .
+docker run -p 8080:8080 -p 9090:9090 -v $(pwd)/ferrumlb.toml:/etc/ferrumlb/ferrumlb.toml ferrumlb:latest
+```
+
+## Install Script
+
+```bash
+sh scripts/install.sh
+```
+
+## Prometheus & Grafana
+
+- Scrape configuration: `deploy/prometheus.yml`
+- Operational dashboard: `deploy/grafana-dashboard.json`

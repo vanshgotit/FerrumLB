@@ -20,7 +20,11 @@
             {
                 "group": "Getting Started",
                 "pages": [
-                    "index"
+                    "index",
+                    "docs/configuration",
+                    "docs/algorithms",
+                    "docs/admin-api",
+                    "docs/deployment"
                 ]
             },
             {
