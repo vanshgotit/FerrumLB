@@ -1,0 +1,10 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+# The deployable site is the Vite + React app in website/.
+# `publish` is relative to `base`, so this resolves to website/dist.
+# `npm ci` is in the command because dependencies in website/ are not installed
+# beforehand in every build environment (e.g. CLI deploys).
+[build]
+  base = "website"
+  command = "npm ci && npm run build"
+  publish = "dist"
