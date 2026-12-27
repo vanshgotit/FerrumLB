@@ -1,10 +1,7 @@
 use std::sync::Arc;
-use std::time::Duration;
 use tokio::signal;
-use tokio::sync::oneshot;
 use tracing::info;
 
-use crate::admin::AdminServer;
 use crate::backend::BackendPool;
 use crate::balancer::build_strategy;
 use crate::config::Config;
