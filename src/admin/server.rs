@@ -15,6 +15,7 @@ use tracing::{debug, error, info};
 use crate::backend::BackendPool;
 use crate::config::{BackendConfig, Config};
 use crate::error::Result;
+use crate::metrics::MetricsCollector;
 
 #[derive(Serialize)]
 struct BackendStatus {
@@ -32,6 +33,7 @@ pub struct AdminServer {
     listen_addr: SocketAddr,
     pool: BackendPool,
     config: Arc<Config>,
+    metrics: Arc<MetricsCollector>,
 }
 
 impl AdminServer {
@@ -40,6 +42,7 @@ impl AdminServer {
             listen_addr,
             pool,
             config,
+            metrics: Arc::new(MetricsCollector::new()),
         }
     }
 
@@ -65,10 +68,16 @@ impl AdminServer {
                             let io = TokioIo::new(stream);
                             let pool = self.pool.clone();
                             let config = Arc::clone(&self.config);
+                            let metrics = Arc::clone(&self.metrics);
 
                             tokio::spawn(async move {
                                 let svc = service_fn(move |req| {
-                                    handle_admin(req, pool.clone(), Arc::clone(&config))
+                                    handle_admin(
+                                        req,
+                                        pool.clone(),
+                                        Arc::clone(&config),
+                                        Arc::clone(&metrics),
+                                    )
                                 });
 
                                 if let Err(err) = http1::Builder::new()
@@ -95,6 +104,7 @@ async fn handle_admin(
     req: Request<Incoming>,
     pool: BackendPool,
     config: Arc<Config>,
+    metrics: Arc<MetricsCollector>,
 ) -> std::result::Result<Response<Full<Bytes>>, hyper::Error> {
     let method = req.method().clone();
     let path = req.uri().path().to_string();
@@ -153,6 +163,14 @@ async fn handle_admin(
                     format!(r#"{{"error":"backend '{id}' not found"}}"#),
                 ))
             }
+        }
+        (Method::GET, "/metrics") => {
+            let body = metrics.render(&pool);
+            Ok(Response::builder()
+                .status(StatusCode::OK)
+                .header("content-type", "text/plain; version=0.0.4")
+                .body(Full::new(Bytes::from(body)))
+                .unwrap())
         }
         (Method::GET, "/config") => {
             let body = serde_json::to_string(config.as_ref()).unwrap_or_else(|_| "{}".to_string());
