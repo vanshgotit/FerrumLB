@@ -2,7 +2,7 @@
     "$schema": "https://mintlify.com/docs.json",
     "name": "FerrumLB",
     "description": "Documentation for FerrumLB, a high-performance standalone load balancer written in Rust.",
-    "theme": "mint",
+    "theme": "palm",
     "colors": {
         "primary": "#2b992b",
         "light": "#3cbd49",
