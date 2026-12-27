@@ -1,0 +1,10 @@
+---
+title: "Load Testing"
+description: "Load testing FerrumLB under concurrent traffic"
+---
+
+Use `wrk`, `hey`, or `oha` against a running FerrumLB instance:
+
+```bash
+oha -z 30s -c 100 http://127.0.0.1:8080/
+```
