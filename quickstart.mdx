@@ -1,0 +1,25 @@
+---
+title: "Quickstart"
+description: "Get FerrumLB running in under 2 minutes"
+---
+
+## 1. Create `ferrumlb.toml`
+
+```toml
+[server]
+listen = "127.0.0.1:8080"
+mode = "http"
+strategy = "round_robin"
+
+[[backends]]
+id = "b1"
+address = "127.0.0.1:9001"
+weight = 1
+```
+
+## 2. Validate & Start
+
+```bash
+ferrumlb validate --config ferrumlb.toml
+ferrumlb start --config ferrumlb.toml
+```

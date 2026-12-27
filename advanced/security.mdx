@@ -1,0 +1,9 @@
+---
+title: "Security Best Practices"
+description: "IP filtering, rate limiting, and TLS termination"
+---
+
+- **IP Filtering**: Use `IpFilter` allowlists and blocklists to restrict client access.
+- **Rate Limiting**: Protect upstreams with per-IP token-bucket rate limiting (`RateLimiter`).
+- **TLS**: Load PEM certificates and private keys via `load_tls_acceptor` (`tokio-rustls`).
+- **Non-root Container**: The provided `Dockerfile` runs FerrumLB as a dedicated non-root `ferrum` user.

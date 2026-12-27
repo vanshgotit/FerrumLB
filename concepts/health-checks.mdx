@@ -1,0 +1,10 @@
+---
+title: "Health Checks & Circuit Breakers"
+description: "Active TCP health checks and automatic circuit breaking"
+---
+
+FerrumLB combines active TCP health checks with per-backend circuit breakers:
+
+- **Active Health Checks**: Periodically probes each backend via TCP connect (`health_check_interval_ms`, `health_check_timeout_ms`).
+- **Circuit Breaker**: Transitions from `Closed` → `Open` after `failure_threshold` consecutive failures, and probes recovery after `recovery_timeout_ms` (`HalfOpen`).
+- **Failover**: Automatically retries another healthy backend on upstream connect failure.

@@ -1,0 +1,23 @@
+---
+title: "Installation"
+description: "Install FerrumLB via Cargo, install script, or Docker"
+---
+
+## Install Script
+
+```bash
+sh scripts/install.sh
+```
+
+## From Source
+
+```bash
+cargo install --git https://github.com/vanshgotit/FerrumLB.git --locked
+```
+
+## Docker
+
+```bash
+docker build -t ferrumlb:latest .
+docker run -p 8080:8080 -p 9090:9090 ferrumlb:latest
+```
