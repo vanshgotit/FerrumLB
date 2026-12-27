@@ -10,7 +10,15 @@ pub struct Config {
     #[serde(default)]
     pub reliability: ReliabilityConfig,
     #[serde(default)]
+    pub admin: AdminConfig,
+    #[serde(default)]
     pub backends: Vec<BackendConfig>,
+}
+
+/// Optional Admin API configuration.
+#[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq, Eq)]
+pub struct AdminConfig {
+    pub listen: Option<SocketAddr>,
 }
 
 /// Listener and server settings.

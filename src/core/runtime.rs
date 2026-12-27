@@ -4,7 +4,8 @@ use tokio::signal;
 use tokio::sync::oneshot;
 use tracing::info;
 
-use crate::backend::{BackendPool, HealthChecker};
+use crate::admin::AdminServer;
+use crate::backend::BackendPool;
 use crate::balancer::build_strategy;
 use crate::config::Config;
 use crate::error::Result;
