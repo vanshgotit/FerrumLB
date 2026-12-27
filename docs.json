@@ -4,40 +4,68 @@
     "description": "Documentation for FerrumLB, a high-performance standalone load balancer written in Rust.",
     "theme": "mint",
     "colors": {
-        "primary": "#10B981",
-        "light": "#34D399",
-        "dark": "#059669"
+        "primary": "#2b992b",
+        "light": "#3cbd49",
+        "dark": "#2b992b"
     },
     "appearance": {
-        "default": "system",
+        "default": "dark",
         "strict": false
     },
     "icons": {
         "library": "lucide"
+    },
+    "navbar": {
+        "links": [
+            {
+                "label": "GitHub",
+                "href": "https://github.com/vanshgotit/FerrumLB"
+            }
+        ]
     },
     "navigation": {
         "groups": [
             {
                 "group": "Getting Started",
                 "pages": [
-                    "index",
-                    "docs/configuration",
-                    "docs/algorithms",
-                    "docs/admin-api",
+                    "index"
+                ]
+            },
+            {
+                "group": "Core Concepts",
+                "pages": [
+                    "ARCHITECTURE",
+                    "docs/algorithms"
+                ]
+            },
+            {
+                "group": "Configuration",
+                "pages": [
+                    "docs/configuration"
+                ]
+            },
+            {
+                "group": "Deployment",
+                "pages": [
                     "docs/deployment"
+                ]
+            },
+            {
+                "group": "Testing",
+                "pages": [
+                    "TESTING"
+                ]
+            },
+            {
+                "group": "API Reference",
+                "pages": [
+                    "docs/admin-api"
                 ]
             },
             {
                 "group": "Project",
                 "pages": [
                     "PRD"
-                ]
-            },
-            {
-                "group": "Engineering",
-                "pages": [
-                    "ARCHITECTURE",
-                    "TESTING"
                 ]
             }
         ]
@@ -46,6 +74,11 @@
         "socials": {
             "github": "https://github.com/vanshgotit/FerrumLB",
             "linkedin": "https://linkedin.com/in/vanshjainx"
+        }
+    },
+    "background": {
+        "color": {
+            "dark": "#141414"
         }
     }
 }
