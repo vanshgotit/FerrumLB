@@ -3,10 +3,10 @@ use tokio::signal;
 use tracing::info;
 
 use crate::backend::BackendPool;
-use crate::balancer::RoundRobin;
+use crate::balancer::build_strategy;
 use crate::config::Config;
 use crate::error::Result;
-use crate::proxy::TcpProxy;
+use crate::proxy::{HttpProxy, TcpProxy};
 
 /// Core async runtime for FerrumLB.
 pub struct Runtime {
@@ -36,10 +36,15 @@ impl Runtime {
         );
 
         let pool = BackendPool::from_configs(&self.config.backends);
-        let strategy = Arc::new(RoundRobin::new());
-        let proxy = TcpProxy::new(self.config.server.listen, pool, strategy);
+        let strategy = build_strategy(&self.config.server.strategy)?;
 
-        proxy.serve(shutdown_signal()).await?;
+        if self.config.server.mode.eq_ignore_ascii_case("http") {
+            let proxy = HttpProxy::new(self.config.server.listen, pool, strategy);
+            proxy.serve(shutdown_signal()).await?;
+        } else {
+            let proxy = TcpProxy::new(self.config.server.listen, pool, strategy);
+            proxy.serve(shutdown_signal()).await?;
+        }
         info!("FerrumLB runtime stopped");
 
         Ok(())

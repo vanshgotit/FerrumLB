@@ -15,10 +15,16 @@ pub struct Config {
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
 pub struct ServerConfig {
     pub listen: SocketAddr,
+    #[serde(default = "default_mode")]
+    pub mode: String,
     #[serde(default = "default_strategy")]
     pub strategy: String,
     #[serde(default = "default_worker_threads")]
     pub worker_threads: usize,
+}
+
+fn default_mode() -> String {
+    "tcp".to_string()
 }
 
 fn default_strategy() -> String {

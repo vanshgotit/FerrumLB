@@ -5,7 +5,12 @@ edition = "2021"
 description = "High-performance Layer 4/7 load balancer and reverse proxy written in Rust"
 
 [dependencies]
+bytes = "1"
 clap = { version = "4", features = ["derive"] }
+http-body-util = "0.1"
+hyper = { version = "1", features = ["full"] }
+hyper-util = { version = "0.1", features = ["full"] }
+rand = "0.8"
 serde = { version = "1", features = ["derive"] }
 thiserror = "2"
 tokio = { version = "1", features = ["full"] }

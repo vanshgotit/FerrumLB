@@ -19,7 +19,11 @@ impl RoundRobin {
 }
 
 impl LoadBalancerStrategy for RoundRobin {
-    fn select(&self, pool: &BackendPool) -> Option<Arc<BackendServer>> {
+    fn select_with_ip(
+        &self,
+        pool: &BackendPool,
+        _client_ip: Option<std::net::IpAddr>,
+    ) -> Option<Arc<BackendServer>> {
         let healthy = pool.healthy();
         if healthy.is_empty() {
             return None;

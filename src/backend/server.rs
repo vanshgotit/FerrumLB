@@ -1,5 +1,5 @@
 use std::net::SocketAddr;
-use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicU64, AtomicUsize, Ordering};
 
 use crate::config::BackendConfig;
 
@@ -11,6 +11,7 @@ pub struct BackendServer {
     pub weight: u32,
     healthy: AtomicBool,
     active_connections: AtomicUsize,
+    response_time_us: AtomicU64,
 }
 
 impl BackendServer {
@@ -22,6 +23,7 @@ impl BackendServer {
             weight: cfg.weight,
             healthy: AtomicBool::new(true),
             active_connections: AtomicUsize::new(0),
+            response_time_us: AtomicU64::new(0),
         }
     }
 
@@ -43,5 +45,13 @@ impl BackendServer {
 
     pub fn dec_connections(&self) {
         self.active_connections.fetch_sub(1, Ordering::Relaxed);
+    }
+
+    pub fn response_time_us(&self) -> u64 {
+        self.response_time_us.load(Ordering::Relaxed)
+    }
+
+    pub fn record_response_time_us(&self, us: u64) {
+        self.response_time_us.store(us, Ordering::Relaxed);
     }
 }

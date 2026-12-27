@@ -20,7 +20,7 @@
             {
                 "group": "Getting Started",
                 "pages": [
-                    "README"
+                    "index"
                 ]
             },
             {
@@ -40,7 +40,7 @@
     },
     "footer": {
         "socials": {
-            "github": "https://github.com/bas3line/ultrabalancer"
+            "github": "https://github.com/vanshgotit/FerrumLB"
         }
     }
 }
