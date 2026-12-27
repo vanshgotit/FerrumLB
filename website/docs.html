@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Documentation — FerrumLB</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    .docs-layout {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 40px;
+      padding: 40px 0 80px;
+      align-items: start;
+    }
+    .docs-sidebar {
+      position: sticky;
+      top: 84px;
+      max-height: calc(100vh - 104px);
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px;
+      font-size: 0.86rem;
+    }
+    .docs-group { margin-bottom: 18px; }
+    .docs-group:last-child { margin-bottom: 0; }
+    .docs-group-title {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+    .docs-sidebar a {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 6px;
+      border-radius: 5px;
+      color: var(--muted);
+    }
+    .docs-sidebar a:hover {
+      color: var(--text);
+      background: var(--surface-2);
+    }
+    .docs-sidebar svg {
+      width: 15px;
+      height: 15px;
+      color: var(--primary-bright);
+      flex-shrink: 0;
+    }
+    .docs-content h1 {
+      font-family: var(--display);
+      font-size: 2.2rem;
+      margin-bottom: 12px;
+    }
+    .docs-content h2 {
+      font-family: var(--display);
+      font-size: 1.45rem;
+      margin: 40px 0 12px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+    .docs-content p { color: var(--muted); margin-bottom: 14px; }
+    .docs-content pre {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      font-family: var(--mono);
+      font-size: 0.84rem;
+      overflow-x: auto;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 860px) {
+      .docs-layout { grid-template-columns: 1fr; }
+      .docs-sidebar { position: static; max-height: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">Fe</span>
+        <span>FerrumLB</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html#features">Capabilities</a>
+        <a href="index.html#algorithms">Algorithms</a>
+        <a href="docs.html" style="color: var(--gold);">Documentation</a>
+        <a href="https://github.com/vanshgotit/FerrumLB" target="_blank" rel="noreferrer">GitHub</a>
+      </nav>
+      <a href="index.html#install" class="btn btn-primary">Deploy</a>
+    </div>
+  </header>
+
+  <main class="container docs-layout">
+    <aside class="docs-sidebar">
+      <div class="docs-group">
+        <div class="docs-group-title">Getting Started</div>
+        <a href="#introduction"><i data-lucide="house"></i>Introduction</a>
+        <a href="#quickstart"><i data-lucide="zap"></i>Quickstart</a>
+        <a href="#installation"><i data-lucide="download"></i>Installation</a>
+      </div>
+      <div class="docs-group">
+        <div class="docs-group-title">Concepts</div>
+        <a href="#algorithms"><i data-lucide="shuffle"></i>Algorithms</a>
+        <a href="#health-checks"><i data-lucide="heart-pulse"></i>Health Checks</a>
+        <a href="#metrics"><i data-lucide="bar-chart-2"></i>Metrics</a>
+      </div>
+      <div class="docs-group">
+        <div class="docs-group-title">Configuration</div>
+        <a href="#configuration"><i data-lucide="sliders"></i>Configuration</a>
+        <a href="#cli"><i data-lucide="terminal"></i>CLI Reference</a>
+        <a href="#examples"><i data-lucide="file-code"></i>Examples</a>
+      </div>
+      <div class="docs-group">
+        <div class="docs-group-title">Deployment</div>
+        <a href="#deployment"><i data-lucide="server"></i>Linux &amp; Docker</a>
+      </div>
+      <div class="docs-group">
+        <div class="docs-group-title">Testing</div>
+        <a href="#benchmarks"><i data-lucide="gauge"></i>Benchmarks</a>
+        <a href="#load-testing"><i data-lucide="flame"></i>Load Testing</a>
+      </div>
+      <div class="docs-group">
+        <div class="docs-group-title">Integration</div>
+        <a href="#monitoring"><i data-lucide="activity"></i>Monitoring</a>
+        <a href="#cicd"><i data-lucide="git-branch"></i>CI/CD Integration</a>
+        <a href="#ai-agents"><i data-lucide="bot"></i>AI Agents</a>
+      </div>
+      <div class="docs-group">
+        <div class="docs-group-title">API</div>
+        <a href="#admin-api"><i data-lucide="webhook"></i>Admin API</a>
+        <a href="#api-health"><i data-lucide="check-circle"></i>GET /health</a>
+        <a href="#api-metrics"><i data-lucide="line-chart"></i>GET /metrics</a>
+        <a href="#api-prometheus"><i data-lucide="database"></i>GET /prometheus</a>
+      </div>
+      <div class="docs-group">
+        <div class="docs-group-title">Advanced</div>
+        <a href="#performance-tuning"><i data-lucide="cpu"></i>Performance Tuning</a>
+        <a href="#security"><i data-lucide="shield"></i>Security</a>
+        <a href="#troubleshooting"><i data-lucide="wrench"></i>Troubleshooting</a>
+      </div>
+    </aside>
+
+    <article class="docs-content">
+      <h1 id="introduction">FerrumLB Documentation</h1>
+      <p>Standalone Layer 4/7 load balancer and reverse proxy written in Rust with Tokio and Hyper.</p>
+
+      <h2 id="quickstart">Quickstart</h2>
+      <pre><code>[server]
+listen = "127.0.0.1:8080"
+mode = "http"
+strategy = "round_robin"
+
+[admin]
+listen = "127.0.0.1:9090"
+
+[[backends]]
+id = "api-1"
+address = "127.0.0.1:9001"
+weight = 1</code></pre>
+
+      <h2 id="installation">Installation</h2>
+      <pre><code>cargo install --git https://github.com/vanshgotit/FerrumLB.git --locked
+sh scripts/install.sh</code></pre>
+
+      <h2 id="algorithms">Algorithms</h2>
+      <p>Supported: <code>round_robin</code>, <code>weighted_round_robin</code>, <code>least_connections</code>, <code>random</code>, <code>ip_hash</code>, <code>power_of_two</code>, <code>fastest_response</code>.</p>
+
+      <h2 id="health-checks">Health Checks &amp; Circuit Breakers</h2>
+      <p>Active TCP health checks probe backends on <code>health_check_interval_ms</code>. Circuit breakers transition <code>Closed → Open → HalfOpen</code> after <code>failure_threshold</code> failures.</p>
+
+      <h2 id="metrics">Metrics</h2>
+      <p>Lock-free atomic counters: <code>ferrumlb_requests_total</code>, <code>ferrumlb_requests_failed_total</code>, <code>ferrumlb_bytes_forwarded_total</code>, <code>ferrumlb_active_connections</code>.</p>
+
+      <h2 id="configuration">Configuration</h2>
+      <p>Sections: <code>[server]</code>, <code>[logging]</code>, <code>[reliability]</code>, <code>[admin]</code>, <code>[security]</code>, and <code>[[backends]]</code>.</p>
+
+      <h2 id="cli">CLI Reference</h2>
+      <pre><code>ferrumlb validate --config ferrumlb.toml
+ferrumlb start --config ferrumlb.toml</code></pre>
+
+      <h2 id="examples">Configuration Examples</h2>
+      <p>See <code>configuration/examples.mdx</code> for full HTTP, TCP, and security TOML templates.</p>
+
+      <h2 id="deployment">Linux &amp; Docker</h2>
+      <pre><code>docker build -t ferrumlb:latest .
+docker run -p 8080:8080 -p 9090:9090 ferrumlb:latest</code></pre>
+
+      <h2 id="benchmarks">Benchmarks</h2>
+      <pre><code>cargo test --test stress_test --release</code></pre>
+
+      <h2 id="load-testing">Load Testing</h2>
+      <pre><code>oha -z 30s -c 100 http://127.0.0.1:8080/</code></pre>
+
+      <h2 id="monitoring">Monitoring</h2>
+      <p>Prometheus scrape config: <code>deploy/prometheus.yml</code>. Grafana dashboard: <code>deploy/grafana-dashboard.json</code>.</p>
+
+      <h2 id="cicd">CI/CD Integration</h2>
+      <p>GitHub Actions workflow in <code>.github/workflows/ci.yml</code> runs <code>cargo test --locked</code> and <code>cargo clippy</code> on Ubuntu and macOS.</p>
+
+      <h2 id="ai-agents">AI Agents</h2>
+      <p>Manage backends dynamically via <code>GET /backends</code>, <code>POST /backends</code>, and <code>DELETE /backends/{id}</code>.</p>
+
+      <h2 id="admin-api">Admin API</h2>
+      <p>JSON control plane listening on <code>admin.listen</code>.</p>
+
+      <h2 id="api-health">GET /health</h2>
+      <pre><code>{"status":"ok"}</code></pre>
+
+      <h2 id="api-metrics">GET /metrics</h2>
+      <p>Returns Prometheus <code>0.0.4</code> text exposition format.</p>
+
+      <h2 id="api-prometheus">GET /prometheus</h2>
+      <p>Alias for <code>GET /metrics</code>.</p>
+
+      <h2 id="performance-tuning">Performance Tuning</h2>
+      <p>Release profile uses <code>lto = "thin"</code>, <code>codegen-units = 1</code>, <code>opt-level = 3</code>.</p>
+
+      <h2 id="security">Security</h2>
+      <p>Configure <code>[security]</code> with <code>allowlist</code>, <code>blocklist</code>, <code>rate_limit_rps</code>, and <code>rate_limit_burst</code>, plus TLS termination via <code>tokio-rustls</code>.</p>
+
+      <h2 id="troubleshooting">Troubleshooting</h2>
+      <p>Run with <code>RUST_LOG=debug ferrumlb start --config ferrumlb.toml</code> for verbose diagnostics.</p>
+    </article>
+  </main>
+
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+</html>
