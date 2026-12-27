@@ -4,16 +4,29 @@
     "description": "Documentation for FerrumLB, a high-performance standalone load balancer written in Rust.",
     "theme": "mint",
     "colors": {
-        "primary": "#10B981",
-        "light": "#34D399",
-        "dark": "#059669"
+        "primary": "#2b992b",
+        "light": "#3cbd49",
+        "dark": "#2b992b"
     },
     "appearance": {
-        "default": "system",
+        "default": "dark",
         "strict": false
     },
     "icons": {
         "library": "lucide"
+    },
+    "navbar": {
+        "links": [
+            {
+                "label": "GitHub",
+                "href": "https://github.com/vanshgotit/FerrumLB"
+            }
+        ],
+        "primary": {
+            "type": "button",
+            "label": "Get Started",
+            "href": "/quickstart"
+        }
     },
     "navigation": {
         "groups": [
@@ -28,15 +41,18 @@
             {
                 "group": "Concepts",
                 "pages": [
+                    "ARCHITECTURE",
                     "docs/algorithms",
-                    "concepts/health-checks"
+                    "concepts/health-checks",
+                    "concepts/metrics"
                 ]
             },
             {
                 "group": "Configuration",
                 "pages": [
                     "docs/configuration",
-                    "configuration/cli-reference"
+                    "configuration/cli-reference",
+                    "configuration/examples"
                 ]
             },
             {
@@ -46,15 +62,35 @@
                 ]
             },
             {
+                "group": "Testing",
+                "pages": [
+                    "testing/benchmarks",
+                    "TESTING"
+                ]
+            },
+            {
+                "group": "Integration",
+                "pages": [
+                    "integration/monitoring",
+                    "integration/cicd",
+                    "integration/ai-agents"
+                ]
+            },
+            {
                 "group": "API",
                 "pages": [
-                    "docs/admin-api"
+                    "docs/admin-api",
+                    "api-reference/health",
+                    "api-reference/metrics",
+                    "api-reference/prometheus"
                 ]
             },
             {
                 "group": "Advanced",
                 "pages": [
-                    "advanced/security"
+                    "advanced/performance-tuning",
+                    "advanced/security",
+                    "advanced/troubleshooting"
                 ]
             }
         ]
@@ -62,6 +98,11 @@
     "footer": {
         "socials": {
             "github": "https://github.com/vanshgotit/FerrumLB"
+        }
+    },
+    "background": {
+        "color": {
+            "dark": "#141414"
         }
     }
 }
