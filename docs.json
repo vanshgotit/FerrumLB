@@ -28,7 +28,6 @@
             {
                 "group": "Concepts",
                 "pages": [
-                    "ARCHITECTURE",
                     "docs/algorithms",
                     "concepts/health-checks"
                 ]
@@ -44,12 +43,6 @@
                 "group": "Deployment",
                 "pages": [
                     "docs/deployment"
-                ]
-            },
-            {
-                "group": "Testing",
-                "pages": [
-                    "TESTING"
                 ]
             },
             {
