@@ -7,3 +7,4 @@ pub mod core;
 pub mod error;
 pub mod logging;
 pub mod proxy;
+pub mod security;

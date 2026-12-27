@@ -5,6 +5,7 @@ use std::time::Instant;
 use bytes::Bytes;
 use http_body_util::{combinators::BoxBody, BodyExt, Empty, Full};
 use hyper::body::Incoming;
+use hyper::header::{CONNECTION, UPGRADE};
 use hyper::server::conn::http1;
 use hyper::service::service_fn;
 use hyper::{Request, Response, StatusCode, Uri};
@@ -83,6 +84,7 @@ impl HttpProxy {
 
                                 if let Err(err) = http1::Builder::new()
                                     .serve_connection(io, svc)
+                                    .with_upgrades()
                                     .await
                                 {
                                     debug!(client = %client_addr, error = %err, "HTTP connection closed");
@@ -134,6 +136,11 @@ async fn forward_request(
 
     *req.uri_mut() = upstream_uri;
 
+    let is_ws = is_websocket_upgrade(&req);
+    if is_ws {
+        debug!(client = %client_addr, backend_id = %backend.id, "handling WebSocket upgrade request");
+    }
+
     backend.inc_connections();
     let start = Instant::now();
     let res = tokio::time::timeout(std::time::Duration::from_secs(10), client.request(req)).await;
@@ -179,6 +186,22 @@ async fn forward_request(
             ))
         }
     }
+}
+
+fn is_websocket_upgrade<B>(req: &Request<B>) -> bool {
+    let has_upgrade = req
+        .headers()
+        .get(CONNECTION)
+        .and_then(|v| v.to_str().ok())
+        .map(|s| s.to_ascii_lowercase().contains("upgrade"))
+        .unwrap_or(false);
+    let is_ws = req
+        .headers()
+        .get(UPGRADE)
+        .and_then(|v| v.to_str().ok())
+        .map(|s| s.eq_ignore_ascii_case("websocket"))
+        .unwrap_or(false);
+    has_upgrade && is_ws
 }
 
 fn error_response(status: StatusCode, msg: &'static str) -> Response<ProxyBody> {
