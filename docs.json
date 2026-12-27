@@ -1,0 +1,427 @@
+{
+    "project": {
+        "name": "FerrumLB",
+        "version": "0.1.0",
+        "description": "A high-performance, standalone TCP and HTTP load balancer written in Rust.",
+        "inspiration": "https://github.com/bas3line/ultrabalancer",
+        "language": "Rust",
+        "runtime": "Tokio",
+        "license": "MIT",
+        "status": "planning"
+    },
+    "documentation": {
+        "prd": "PRD.md",
+        "readme": "README.md",
+        "architecture": "ARCHITECTURE.md",
+        "testing": "TESTING.md"
+    },
+    "overview": {
+        "type": "standalone_load_balancer",
+        "architecture": "modular_monolith",
+        "planes": [
+            "data_plane",
+            "control_plane",
+            "observability_plane"
+        ],
+        "protocols": [
+            "TCP",
+            "HTTP/1.1",
+            "HTTP/2",
+            "WebSocket",
+            "TLS"
+        ],
+        "interfaces": [
+            "CLI",
+            "REST Admin API",
+            "Prometheus Metrics API"
+        ]
+    },
+    "features": {
+        "load_balancing": {
+            "algorithms": [
+                "round_robin",
+                "weighted_round_robin",
+                "least_connections",
+                "ip_hash",
+                "random",
+                "power_of_two_choices",
+                "fastest_response"
+            ]
+        },
+        "proxy": {
+            "layer_4": {
+                "enabled": true,
+                "protocol": "TCP",
+                "features": [
+                    "bidirectional_stream_forwarding",
+                    "connection_tracking",
+                    "connection_timeouts",
+                    "connection_draining"
+                ]
+            },
+            "layer_7": {
+                "enabled": true,
+                "protocol": "HTTP",
+                "features": [
+                    "reverse_proxy",
+                    "request_routing",
+                    "request_streaming",
+                    "response_streaming",
+                    "connection_pooling",
+                    "websocket_proxying",
+                    "tls_termination"
+                ]
+            }
+        },
+        "backend_management": [
+            "backend_registration",
+            "backend_removal",
+            "backend_enable",
+            "backend_disable",
+            "backend_draining",
+            "dynamic_weight_updates",
+            "runtime_state_tracking"
+        ],
+        "reliability": [
+            "tcp_health_checks",
+            "http_health_checks",
+            "automatic_failover",
+            "backend_recovery",
+            "circuit_breaker",
+            "timeouts",
+            "graceful_shutdown"
+        ],
+        "observability": [
+            "prometheus_metrics",
+            "health_endpoint",
+            "readiness_endpoint",
+            "structured_logging",
+            "backend_statistics",
+            "request_latency"
+        ],
+        "security": [
+            "tls",
+            "admin_api_authentication",
+            "ip_filtering",
+            "rate_limiting",
+            "request_limits",
+            "upstream_tls_validation"
+        ]
+    },
+    "technology_stack": {
+        "language": "Rust",
+        "async_runtime": "tokio",
+        "http": "hyper",
+        "http_utilities": "hyper-util",
+        "tls": "rustls",
+        "tls_async": "tokio-rustls",
+        "middleware": "tower",
+        "cli": "clap",
+        "serialization": "serde",
+        "yaml": "serde_yaml",
+        "toml": "toml",
+        "concurrent_map": "dashmap",
+        "shared_configuration": "arc-swap",
+        "logging": "tracing",
+        "benchmarking": "criterion",
+        "containerization": "docker"
+    },
+    "project_structure": {
+        "source": {
+            "entrypoint": "src/main.rs",
+            "library": "src/lib.rs",
+            "modules": [
+                "cli",
+                "config",
+                "core",
+                "backend",
+                "balancer",
+                "proxy/tcp",
+                "proxy/http",
+                "proxy/websocket",
+                "routing",
+                "health",
+                "circuit_breaker",
+                "middleware",
+                "admin",
+                "metrics",
+                "tls",
+                "logging",
+                "error",
+                "shutdown"
+            ]
+        },
+        "tests": [
+            "tests/algorithms",
+            "tests/tcp",
+            "tests/http",
+            "tests/health",
+            "tests/admin",
+            "tests/failure"
+        ],
+        "other": [
+            "benches",
+            "examples",
+            "dashboard",
+            ".github/workflows"
+        ]
+    },
+    "cli": {
+        "binary": "ferrumlb",
+        "commands": [
+            "start",
+            "stop",
+            "status",
+            "validate",
+            "info",
+            "version",
+            "backend list",
+            "backend add",
+            "backend remove",
+            "metrics",
+            "config example"
+        ]
+    },
+    "api": {
+        "base_path": "/api/v1",
+        "endpoints": [
+            {
+                "method": "GET",
+                "path": "/backends",
+                "description": "List registered backends"
+            },
+            {
+                "method": "POST",
+                "path": "/backends",
+                "description": "Register a backend"
+            },
+            {
+                "method": "GET",
+                "path": "/backends/{id}",
+                "description": "Get backend details"
+            },
+            {
+                "method": "PATCH",
+                "path": "/backends/{id}",
+                "description": "Update backend configuration"
+            },
+            {
+                "method": "DELETE",
+                "path": "/backends/{id}",
+                "description": "Remove a backend"
+            },
+            {
+                "method": "POST",
+                "path": "/backends/{id}/enable",
+                "description": "Enable backend"
+            },
+            {
+                "method": "POST",
+                "path": "/backends/{id}/disable",
+                "description": "Disable backend"
+            },
+            {
+                "method": "POST",
+                "path": "/backends/{id}/drain",
+                "description": "Drain backend connections"
+            },
+            {
+                "method": "GET",
+                "path": "/algorithms",
+                "description": "List supported algorithms"
+            },
+            {
+                "method": "GET",
+                "path": "/status",
+                "description": "Get runtime status"
+            }
+        ],
+        "operational_endpoints": [
+            "/health",
+            "/ready",
+            "/metrics"
+        ]
+    },
+    "configuration": {
+        "primary_format": "yaml",
+        "secondary_format": "toml",
+        "default_file": "config.yaml",
+        "sections": [
+            "global",
+            "listeners",
+            "pools",
+            "health_check",
+            "circuit_breaker",
+            "admin",
+            "metrics",
+            "tls",
+            "timeouts",
+            "middleware"
+        ]
+    },
+    "development": {
+        "milestones": [
+            {
+                "id": "M0",
+                "name": "Foundation",
+                "features": [
+                    "cargo_project",
+                    "cli",
+                    "configuration_parser",
+                    "configuration_validator",
+                    "logging",
+                    "error_handling"
+                ]
+            },
+            {
+                "id": "M1",
+                "name": "TCP Load Balancer",
+                "features": [
+                    "tcp_listener",
+                    "backend_registry",
+                    "round_robin",
+                    "random",
+                    "least_connections",
+                    "bidirectional_proxy"
+                ]
+            },
+            {
+                "id": "M2",
+                "name": "HTTP Reverse Proxy",
+                "features": [
+                    "http_listener",
+                    "http_proxy",
+                    "request_forwarding",
+                    "response_forwarding",
+                    "body_streaming",
+                    "least_active_requests"
+                ]
+            },
+            {
+                "id": "M3",
+                "name": "Reliability",
+                "features": [
+                    "health_checks",
+                    "automatic_failover",
+                    "backend_recovery",
+                    "timeouts",
+                    "circuit_breakers",
+                    "connection_draining"
+                ]
+            },
+            {
+                "id": "M4",
+                "name": "Advanced Algorithms",
+                "features": [
+                    "weighted_round_robin",
+                    "ip_hash",
+                    "power_of_two_choices",
+                    "fastest_response"
+                ]
+            },
+            {
+                "id": "M5",
+                "name": "Control Plane",
+                "features": [
+                    "admin_api",
+                    "dynamic_backend_management",
+                    "runtime_configuration"
+                ]
+            },
+            {
+                "id": "M6",
+                "name": "Security and Protocols",
+                "features": [
+                    "tls_termination",
+                    "https_upstreams",
+                    "websocket",
+                    "ip_filtering",
+                    "rate_limiting"
+                ]
+            },
+            {
+                "id": "M7",
+                "name": "Observability",
+                "features": [
+                    "prometheus",
+                    "statistics_api",
+                    "grafana_dashboard",
+                    "access_logging"
+                ]
+            },
+            {
+                "id": "M8",
+                "name": "Performance",
+                "features": [
+                    "load_testing",
+                    "profiling",
+                    "memory_optimization",
+                    "throughput_optimization"
+                ]
+            },
+            {
+                "id": "M9",
+                "name": "Release",
+                "features": [
+                    "docker",
+                    "linux_binaries",
+                    "macos_binaries",
+                    "windows_binaries",
+                    "release_automation",
+                    "security_audit"
+                ]
+            }
+        ]
+    },
+    "quality": {
+        "testing": [
+            "unit",
+            "integration",
+            "end_to_end",
+            "concurrency",
+            "fault_injection",
+            "security",
+            "performance"
+        ],
+        "commands": {
+            "format": "cargo fmt --check",
+            "lint": "cargo clippy --all-targets --all-features -- -D warnings",
+            "test": "cargo test --all-targets",
+            "release": "cargo build --release"
+        },
+        "benchmark_metrics": [
+            "requests_per_second",
+            "throughput",
+            "average_latency",
+            "p50_latency",
+            "p95_latency",
+            "p99_latency",
+            "cpu_usage",
+            "memory_usage",
+            "error_rate"
+        ]
+    },
+    "engineering_principles": [
+        "separate_data_plane_and_control_plane",
+        "separate_tcp_and_http_proxy",
+        "modular_balancing_algorithms",
+        "async_non_blocking_io",
+        "bounded_memory_usage",
+        "streaming_request_and_response_bodies",
+        "cancellation_safe_resource_accounting",
+        "atomic_runtime_configuration_updates",
+        "explicit_timeout_policies",
+        "benchmark_driven_optimization",
+        "secure_admin_api_by_default"
+    ],
+    "future_extensions": [
+        "udp_load_balancing",
+        "http3",
+        "quic",
+        "consistent_hashing",
+        "service_discovery",
+        "cluster_high_availability",
+        "kubernetes_gateway_api",
+        "adaptive_load_balancing"
+    ]
+}
